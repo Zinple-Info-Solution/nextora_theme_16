@@ -1,0 +1,60 @@
+// Menu search box at the top of the sidebar (public/js/nextora/menu_search.js).
+
+.nx-menu-search {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 0 0 auto;
+	width: 100%;
+	height: 30px;
+	margin: 2px 0 8px;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: 9px;
+	background: var(--control-bg);
+	color: var(--ink-gray-5);
+	cursor: text;
+	--icon-stroke: currentColor;
+
+	input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		outline: 0;
+		background: transparent;
+		color: var(--ink-gray-8);
+		font-size: var(--text-sm);
+
+		&::-webkit-search-cancel-button {
+			display: none;
+		}
+	}
+
+	&:focus-within {
+		border-color: var(--nx-primary, var(--gray-400));
+		background: var(--fg-color);
+	}
+
+	kbd {
+		padding: 1px 4px;
+		border-radius: 4px;
+		background: var(--fg-color);
+		color: var(--ink-gray-5);
+		font-size: 10px;
+		box-shadow: none;
+		cursor: pointer;
+	}
+}
+
+.body-sidebar-container:not(.expanded) .nx-menu-search {
+	display: none;
+}
+
+.nx-search-hidden {
+	display: none !important;
+}
+
+// While searching, open collapsed sections so matches inside them are visible.
+.nx-menu-searching .nested-container.hidden {
+	display: block !important;
+}

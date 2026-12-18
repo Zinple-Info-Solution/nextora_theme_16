@@ -1,0 +1,550 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "branding_tab",
+  "enabled",
+  "brand_name",
+  "logos_section",
+  "app_logo",
+  "app_logo_dark",
+  "sidebar_icon",
+  "sync_navbar_logo",
+  "logos_cb",
+  "login_logo",
+  "favicon",
+  "splash_image",
+  "colors_tab",
+  "color_section",
+  "color_preset",
+  "color_cb",
+  "primary_color",
+  "sidebar_section",
+  "sidebar_style",
+  "sidebar_cb",
+  "sidebar_color",
+  "main_section",
+  "main_style",
+  "main_bg_color",
+  "main_cb",
+  "page_head_bg_color",
+  "card_bg_color",
+  "forms_section",
+  "input_style",
+  "input_bg_color",
+  "readonly_bg_color",
+  "forms_cb",
+  "label_color",
+  "table_header_bg_color",
+  "form_sidebar_bg_color",
+  "shape_section",
+  "border_radius",
+  "shape_cb",
+  "density",
+  "layout_tab",
+  "layout_style",
+  "background_style",
+  "bg_color_1",
+  "bg_color_2",
+  "bg_color_3",
+  "layout_cb",
+  "glass_panels",
+  "button_shape",
+  "app_rail_section",
+  "show_app_rail",
+  "rail_show_labels",
+  "rail_cb",
+  "rail_icon_style",
+  "menu_section",
+  "show_menu_search",
+  "typography_tab",
+  "font_family",
+  "custom_font_family",
+  "load_google_font",
+  "typography_cb",
+  "font_size",
+  "login_tab",
+  "login_layout",
+  "login_logo_height",
+  "login_cb",
+  "login_background",
+  "login_bg_color",
+  "login_bg_color_2",
+  "login_bg_image",
+  "advanced_tab",
+  "custom_css"
+ ],
+ "fields": [
+  {
+   "fieldname": "branding_tab",
+   "fieldtype": "Tab Break",
+   "label": "Branding"
+  },
+  {
+   "default": "1",
+   "description": "Turn off to get stock Frappe back without losing these settings.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Theme"
+  },
+  {
+   "description": "Shown in the browser tab and on the login page. Leave empty to use the App Name from Website Settings.",
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name"
+  },
+  {
+   "fieldname": "logos_section",
+   "fieldtype": "Section Break",
+   "label": "Logos"
+  },
+  {
+   "description": "Square or wide logo, PNG or SVG. Used on the loading screen, as the login logo fallback and, if chosen below, in the sidebar header.",
+   "fieldname": "app_logo",
+   "fieldtype": "Attach Image",
+   "label": "App Logo"
+  },
+  {
+   "description": "Optional. Used instead of the App Logo when the user is in dark mode.",
+   "fieldname": "app_logo_dark",
+   "fieldtype": "Attach Image",
+   "label": "App Logo (Dark Mode)"
+  },
+  {
+   "default": "Workspace Icon",
+   "description": "App Logo puts your logo in the small square next to the workspace title. App Logo (Wide) gives a wide logo the whole header instead, hiding the title; the collapsed sidebar still shows the square.",
+   "fieldname": "sidebar_icon",
+   "fieldtype": "Select",
+   "label": "Sidebar Header Icon",
+   "options": "Workspace Icon\nApp Logo\nApp Logo (Wide)"
+  },
+  {
+   "default": "1",
+   "description": "Also sets the App Logo in Navbar Settings, so emails, the website and other apps pick it up.",
+   "fieldname": "sync_navbar_logo",
+   "fieldtype": "Check",
+   "label": "Use App Logo in Navbar Settings"
+  },
+  {
+   "fieldname": "logos_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Falls back to the App Logo.",
+   "fieldname": "login_logo",
+   "fieldtype": "Attach Image",
+   "label": "Login Page Logo"
+  },
+  {
+   "description": "32 x 32 PNG, ICO or SVG.",
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "description": "Shown while the desk loads. Falls back to the App Logo.",
+   "fieldname": "splash_image",
+   "fieldtype": "Attach Image",
+   "label": "Loading Screen Image"
+  },
+  {
+   "fieldname": "colors_tab",
+   "fieldtype": "Tab Break",
+   "label": "Colors & Layout"
+  },
+  {
+   "description": "Used for primary buttons, checkboxes, the date picker, progress bars and the login button.",
+   "fieldname": "color_section",
+   "fieldtype": "Section Break",
+   "label": "Brand Color"
+  },
+  {
+   "default": "Blue",
+   "fieldname": "color_preset",
+   "fieldtype": "Select",
+   "label": "Color",
+   "options": "Frappe Default\nBlue\nIndigo\nViolet\nPink\nRed\nOrange\nAmber\nGreen\nTeal\nCyan\nSlate\nCustom"
+  },
+  {
+   "fieldname": "color_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#2563EB",
+   "depends_on": "eval:doc.color_preset != 'Frappe Default'",
+   "description": "Pick any color to switch to Custom.",
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color"
+  },
+  {
+   "fieldname": "sidebar_section",
+   "fieldtype": "Section Break",
+   "label": "Sidebar"
+  },
+  {
+   "default": "Default",
+   "description": "Tinted adds a light wash of the brand color. Brand Color, Dark and Custom Color give a solid sidebar with readable text worked out automatically.",
+   "fieldname": "sidebar_style",
+   "fieldtype": "Select",
+   "label": "Sidebar Style",
+   "options": "Default\nTinted\nBrand Color\nDark\nCustom Color"
+  },
+  {
+   "fieldname": "sidebar_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.sidebar_style == 'Custom Color'",
+   "fieldname": "sidebar_color",
+   "fieldtype": "Color",
+   "label": "Sidebar Color",
+   "mandatory_depends_on": "eval:doc.sidebar_style == 'Custom Color'"
+  },
+  {
+   "fieldname": "main_section",
+   "fieldtype": "Section Break",
+   "label": "Main Section",
+   "description": "Colors of the content area next to the sidebar. Applied in light mode only, so dark mode keeps working. Pick light colors: text stays dark."
+  },
+  {
+   "default": "Default",
+   "fieldname": "main_style",
+   "fieldtype": "Select",
+   "label": "Background",
+   "options": "Default\nSoft Gray\nTinted\nCustom Color",
+   "description": "Tinted adds a light wash of the brand color. Forms and cards stay white, so they stand out."
+  },
+  {
+   "depends_on": "eval:doc.main_style == 'Custom Color'",
+   "fieldname": "main_bg_color",
+   "fieldtype": "Color",
+   "label": "Background Color",
+   "mandatory_depends_on": "eval:doc.main_style == 'Custom Color'"
+  },
+  {
+   "fieldname": "main_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "page_head_bg_color",
+   "fieldtype": "Color",
+   "label": "Page Header Color",
+   "description": "Optional. The sticky bar with the page title and buttons. Empty follows the background."
+  },
+  {
+   "fieldname": "card_bg_color",
+   "fieldtype": "Color",
+   "label": "Card & Form Color",
+   "description": "Optional. Forms, filter bars, list rows and widgets. Empty keeps white."
+  },
+  {
+   "fieldname": "forms_section",
+   "fieldtype": "Section Break",
+   "label": "Forms & Tables",
+   "description": "The form view: fields, labels, child tables and the side panel (Assign, Attachments, Tags). Colors apply in light mode only. Leave a color empty to keep Frappe's."
+  },
+  {
+   "default": "Default",
+   "fieldname": "input_style",
+   "fieldtype": "Select",
+   "label": "Input Style",
+   "options": "Default\nOutlined",
+   "description": "Default is Frappe's gray filled field. Outlined gives a white field with a border, and a brand-colored ring on focus."
+  },
+  {
+   "fieldname": "input_bg_color",
+   "fieldtype": "Color",
+   "label": "Input Color"
+  },
+  {
+   "fieldname": "readonly_bg_color",
+   "fieldtype": "Color",
+   "label": "Read-only Field Color"
+  },
+  {
+   "fieldname": "forms_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "label_color",
+   "fieldtype": "Color",
+   "label": "Field Label Color"
+  },
+  {
+   "fieldname": "table_header_bg_color",
+   "fieldtype": "Color",
+   "label": "Table Header Color",
+   "description": "Header row of child tables. Its text turns white automatically on dark colors."
+  },
+  {
+   "fieldname": "form_sidebar_bg_color",
+   "fieldtype": "Color",
+   "label": "Side Panel Color",
+   "description": "The panel on the right of a form."
+  },
+  {
+   "fieldname": "shape_section",
+   "fieldtype": "Section Break",
+   "label": "Shape & Density"
+  },
+  {
+   "default": "Default",
+   "description": "Corner radius of cards, inputs, buttons and dialogs.",
+   "fieldname": "border_radius",
+   "fieldtype": "Select",
+   "label": "Corners",
+   "options": "Default\nSharp\nRounded\nExtra Rounded"
+  },
+  {
+   "fieldname": "shape_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Default",
+   "description": "Height of inputs, buttons and list rows.",
+   "fieldname": "density",
+   "fieldtype": "Select",
+   "label": "Density",
+   "options": "Default\nCompact\nComfortable"
+  },
+  {
+   "fieldname": "layout_tab",
+   "fieldtype": "Tab Break",
+   "label": "Layout"
+  },
+  {
+   "default": "Studio",
+   "fieldname": "layout_style",
+   "fieldtype": "Select",
+   "label": "Layout Style",
+   "options": "Classic\nStudio",
+   "description": "Classic is Frappe's edge-to-edge layout. Studio floats the sidebar, forms, lists and side panel as rounded cards over a soft background. On Studio the Background below replaces the Main Section background."
+  },
+  {
+   "default": "Brand Glow",
+   "depends_on": "eval:doc.layout_style == 'Studio'",
+   "fieldname": "background_style",
+   "fieldtype": "Select",
+   "label": "Background",
+   "options": "Plain\nLavender Mist\nOcean Breeze\nPeach Glow\nMint Fresh\nBrand Glow\nCustom Gradient",
+   "description": "Brand Glow is built from the brand color. A dimmed version is used in dark mode."
+  },
+  {
+   "depends_on": "eval:doc.layout_style == 'Studio' && doc.background_style == 'Custom Gradient'",
+   "fieldname": "bg_color_1",
+   "fieldtype": "Color",
+   "label": "Gradient Color 1",
+   "mandatory_depends_on": "eval:doc.layout_style == 'Studio' && doc.background_style == 'Custom Gradient'"
+  },
+  {
+   "depends_on": "eval:doc.layout_style == 'Studio' && doc.background_style == 'Custom Gradient'",
+   "fieldname": "bg_color_2",
+   "fieldtype": "Color",
+   "label": "Gradient Color 2"
+  },
+  {
+   "depends_on": "eval:doc.layout_style == 'Studio' && doc.background_style == 'Custom Gradient'",
+   "fieldname": "bg_color_3",
+   "fieldtype": "Color",
+   "label": "Gradient Color 3",
+   "description": "Light, pastel colors work best: they sit behind all the content."
+  },
+  {
+   "fieldname": "layout_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.layout_style == 'Studio'",
+   "fieldname": "glass_panels",
+   "fieldtype": "Check",
+   "label": "Glass Panels",
+   "description": "Frosted, see-through sidebar and side panel cards. Turn off for solid panels (lighter on old machines)."
+  },
+  {
+   "default": "Pill",
+   "fieldname": "button_shape",
+   "fieldtype": "Select",
+   "label": "Button Shape",
+   "options": "Default\nRounded\nPill"
+  },
+  {
+   "fieldname": "app_rail_section",
+   "fieldtype": "Section Break",
+   "label": "App Rail",
+   "description": "A narrow column of app icons at the far left for one-click switching between modules. It lists the same icons as the Desktop, so each user only sees what they have access to."
+  },
+  {
+   "default": "1",
+   "fieldname": "show_app_rail",
+   "fieldtype": "Check",
+   "label": "Show App Rail"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.show_app_rail",
+   "fieldname": "rail_show_labels",
+   "fieldtype": "Check",
+   "label": "Show Labels Under Icons"
+  },
+  {
+   "fieldname": "rail_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Colorful",
+   "depends_on": "eval:doc.show_app_rail",
+   "fieldname": "rail_icon_style",
+   "fieldtype": "Select",
+   "label": "Icon Style",
+   "options": "Colorful\nBrand\nMonochrome",
+   "description": "Colorful gives each app its own color. Brand uses the brand color for all of them."
+  },
+  {
+   "fieldname": "menu_section",
+   "fieldtype": "Section Break",
+   "label": "Sidebar Menu"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_menu_search",
+   "fieldtype": "Check",
+   "label": "Show Menu Search",
+   "description": "A filter box at the top of the sidebar. Typing hides menu items that do not match; matching items inside closed sections are shown too."
+  },
+  {
+   "fieldname": "typography_tab",
+   "fieldtype": "Tab Break",
+   "label": "Typography"
+  },
+  {
+   "default": "Default",
+   "description": "Default keeps Frappe's Inter. Browse fonts at <a href=\"https://fonts.google.com/\" target=\"_blank\" rel=\"noopener\">fonts.google.com</a>.",
+   "fieldname": "font_family",
+   "fieldtype": "Select",
+   "label": "Font Family",
+   "options": "Default\nIBM Plex Sans\nPlus Jakarta Sans\nManrope\nFigtree\nDM Sans\nNunito Sans\nPoppins\nRoboto\nOpen Sans\nLato\nNoto Sans\nSource Sans 3\nWork Sans\nOutfit\nCairo\nTajawal\nIBM Plex Sans Arabic\nNoto Kufi Arabic\nCustom"
+  },
+  {
+   "depends_on": "eval:doc.font_family == 'Custom'",
+   "description": "Exact family name, e.g. Lexend. Letters, digits and spaces only.",
+   "fieldname": "custom_font_family",
+   "fieldtype": "Data",
+   "label": "Custom Font Family",
+   "mandatory_depends_on": "eval:doc.font_family == 'Custom'"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.font_family != 'Default'",
+   "description": "Turn off on servers without internet access, or when the font is installed on users' machines or loaded through Custom CSS.",
+   "fieldname": "load_google_font",
+   "fieldtype": "Check",
+   "label": "Load Font from Google Fonts"
+  },
+  {
+   "fieldname": "typography_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Default",
+   "fieldname": "font_size",
+   "fieldtype": "Select",
+   "label": "Text Size",
+   "options": "Default\nSmall\nLarge"
+  },
+  {
+   "fieldname": "login_tab",
+   "fieldtype": "Tab Break",
+   "label": "Login Page"
+  },
+  {
+   "default": "Default",
+   "description": "Card adds a border and shadow around the form. Split Screen puts the background on the left half on wide screens.",
+   "fieldname": "login_layout",
+   "fieldtype": "Select",
+   "label": "Layout",
+   "options": "Default\nCard\nSplit Screen"
+  },
+  {
+   "description": "Leave empty to keep Frappe's size. Useful for wide logos.",
+   "fieldname": "login_logo_height",
+   "fieldtype": "Int",
+   "label": "Logo Height (px)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "login_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "None",
+   "fieldname": "login_background",
+   "fieldtype": "Select",
+   "label": "Background",
+   "options": "None\nColor\nGradient\nImage"
+  },
+  {
+   "depends_on": "eval:in_list(['Color', 'Gradient', 'Image'], doc.login_background)",
+   "description": "Defaults to the brand color.",
+   "fieldname": "login_bg_color",
+   "fieldtype": "Color",
+   "label": "Background Color"
+  },
+  {
+   "depends_on": "eval:doc.login_background == 'Gradient'",
+   "description": "Defaults to a darker shade of the background color.",
+   "fieldname": "login_bg_color_2",
+   "fieldtype": "Color",
+   "label": "Gradient End Color"
+  },
+  {
+   "depends_on": "eval:doc.login_background == 'Image'",
+   "description": "Must be a public file: guests see the login page.",
+   "fieldname": "login_bg_image",
+   "fieldtype": "Attach Image",
+   "label": "Background Image",
+   "mandatory_depends_on": "eval:doc.login_background == 'Image'"
+  },
+  {
+   "fieldname": "advanced_tab",
+   "fieldtype": "Tab Break",
+   "label": "Advanced"
+  },
+  {
+   "description": "Added after the theme on the desk and on website pages. Prefix rules with body[data-path=\"login\"] to target only the login page.",
+   "fieldname": "custom_css",
+   "fieldtype": "Code",
+   "label": "Custom CSS",
+   "options": "CSS"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nextora Theme 16",
+ "name": "Nextora Theme Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

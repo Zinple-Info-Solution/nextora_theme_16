@@ -25,8 +25,8 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/nextora_theme_16/css/nextora_theme_16.css"
-# app_include_js = "/assets/nextora_theme_16/js/nextora_theme_16.js"
+app_include_css = "nextora_theme.bundle.css"
+app_include_js = "nextora_theme.bundle.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/nextora_theme_16/css/nextora_theme_16.css"
@@ -172,6 +172,14 @@ app_license = "mit"
 # 		"nextora_theme_16.tasks.monthly"
 # 	],
 # }
+
+# Theme
+# -----
+# The compiled theme reaches the desk through boot, and website pages (login, the desk shell's
+# favicon / splash / title) through the website context. See nextora_theme_16/theme.py.
+
+extend_bootinfo = "nextora_theme_16.theme.boot_session"
+update_website_context = "nextora_theme_16.theme.update_website_context"
 
 # Testing
 # -------

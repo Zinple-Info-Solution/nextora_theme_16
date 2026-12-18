@@ -1,0 +1,46 @@
+// Nextora Theme: static desk styles.
+//
+// Settings-driven colors, fonts, radius and density are compiled on the server
+// (nextora_theme_16/theme.py). Only rules that hold for every configuration live here.
+
+// Brand logos are rarely square; Frappe's sidebar header slot is 32x32.
+.header-logo img.nx-sidebar-logo {
+	object-fit: contain;
+}
+
+[data-nx-sidebar-logo] .header-logo-container:has(img.nx-sidebar-logo),
+[data-nx-sidebar-logo] .sidebar-item-icon:has(img.nx-sidebar-logo) {
+	background: transparent !important;
+}
+
+// "App Logo (Wide)": while the sidebar is expanded the logo takes the header's width and the
+// workspace title is hidden. Collapsed, it falls back to the 32x32 square above.
+[data-nx-sidebar-logo="wide"] .body-sidebar-container.expanded .sidebar-header {
+	.sidebar-item-icon:has(img.nx-sidebar-logo) {
+		flex: 1 1 auto;
+		min-width: 0;
+		width: auto;
+		justify-content: flex-start;
+	}
+
+	.header-logo:has(img.nx-sidebar-logo) {
+		width: 100%;
+		max-width: 180px;
+		height: 32px;
+
+		img.nx-sidebar-logo {
+			width: auto;
+			max-width: 100%;
+			height: 100%;
+			object-position: left center;
+		}
+	}
+
+	&:has(img.nx-sidebar-logo) .title-container {
+		display: none;
+	}
+}
+
+@import "./nextora/studio";
+@import "./nextora/rail";
+@import "./nextora/menu_search";

@@ -1,0 +1,95 @@
+// Studio layout: the sidebar, page content and form side panel float as rounded cards over a
+// soft background. Switched on by <html data-nx-layout="studio"> (set by the desk script);
+// the background itself comes from --nx-app-bg, compiled from settings in theme.py.
+
+html[data-nx-layout="studio"] {
+	--nx-gap: 10px;
+	--nx-panel-radius: 18px;
+	--nx-card-radius: 14px;
+	--nx-panel-bg: var(--fg-color);
+	--nx-panel-border: color-mix(in srgb, var(--ink-gray-9, #171717) 8%, transparent);
+	--nx-panel-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+	--nx-panel-blur: none;
+
+	background: var(--nx-app-bg, var(--surface-gray-2, #f3f3f3));
+
+	&[data-nx-glass] {
+		--nx-panel-bg: color-mix(in srgb, var(--fg-color) 70%, transparent);
+		--nx-panel-blur: blur(18px) saturate(1.4);
+	}
+
+	&[data-theme="dark"] {
+		--nx-panel-border: rgba(255, 255, 255, 0.08);
+		--nx-panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+	}
+
+	body,
+	.main-section,
+	.page-container {
+		background: transparent;
+	}
+
+	body {
+		background: var(--nx-app-bg, var(--surface-gray-2, #f3f3f3));
+	}
+
+	.main-section {
+		padding-right: var(--nx-gap);
+	}
+
+	// Page header (title + buttons): no bar, just a frosted strip while content scrolls under it.
+	.page-head {
+		background: transparent;
+		border-bottom: none;
+		backdrop-filter: blur(14px);
+		-webkit-backdrop-filter: blur(14px);
+	}
+
+	// Main content: forms, lists, reports and workspaces become one white card.
+	.layout-main-section {
+		background: var(--fg-color);
+		border: 1px solid var(--nx-panel-border);
+		border-radius: var(--nx-panel-radius);
+		box-shadow: var(--nx-panel-shadow);
+	}
+
+	.form-tabs-list {
+		border-top-left-radius: var(--nx-panel-radius);
+		border-top-right-radius: var(--nx-panel-radius);
+	}
+
+	// Form side panel (Assign, Attachments, Tags...): a stack of small cards.
+	.layout-side-section {
+		background: transparent;
+		border-left: none;
+
+		.form-sidebar .sidebar-section:not(.hide):not(.hidden) {
+			background: var(--nx-panel-bg);
+			border: 1px solid var(--nx-panel-border) !important;
+			border-radius: var(--nx-card-radius);
+			box-shadow: var(--nx-panel-shadow);
+			backdrop-filter: var(--nx-panel-blur);
+			-webkit-backdrop-filter: var(--nx-panel-blur);
+			padding: 10px 12px;
+			margin-bottom: var(--nx-gap);
+		}
+	}
+
+	@media (min-width: 992px) {
+		.body-sidebar-container .body-sidebar {
+			margin: var(--nx-gap) 0 var(--nx-gap) var(--nx-gap);
+			height: calc(100vh - 2 * var(--nx-gap));
+			border: 1px solid var(--nx-panel-border);
+			border-radius: var(--nx-panel-radius);
+			// Solid sidebar styles (Brand Color, Dark...) set --nx-sidebar-bg; otherwise glass/white.
+			background: var(--nx-sidebar-bg, var(--nx-panel-bg));
+			box-shadow: var(--nx-panel-shadow);
+			backdrop-filter: var(--nx-panel-blur);
+			-webkit-backdrop-filter: var(--nx-panel-blur);
+		}
+
+		.main-section {
+			padding-left: var(--nx-gap);
+		}
+	}
+}
